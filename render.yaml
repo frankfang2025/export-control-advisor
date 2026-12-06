@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: compliance-advisor
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_BASE_URL
+        sync: false
+      - key: MODEL
+        value: claude-opus-5-5
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: RATE_LIMIT_PER_HOUR
+        value: "6"
+      - key: DAILY_LIMIT
+        value: "150"
+      - key: NODE_VERSION
+        value: "22"

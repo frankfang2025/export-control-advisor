@@ -1,0 +1,9 @@
+{
+  "name": "us-export-control-compliance-advisor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chat app that analyses transactions against US export controls (BIS/EAR) and OFAC sanctions, checking primary sources live.",
+  "license": "MIT",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22" }
+}

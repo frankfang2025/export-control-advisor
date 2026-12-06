@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美国出口管制与制裁合规顾问</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>美国出口管制与制裁合规顾问</h1>
+      <p class="sub">BIS / EAR · 实体清单 · OFAC 制裁 · AI 芯片与半导体设备</p>
+    </div>
+    <button id="reset" type="button">新对话</button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="chat">
+    <section id="intro">
+      <p>请描述您的交易场景或问题。我会先给出判断，再给出法律依据；信息不足时会先向您确认。</p>
+      <p class="hint">提供以下信息可以得到更明确的结论：物项（型号或参数）、买卖双方及最终用户全称、运输路径、币种、您在交易中的角色。</p>
+      <div id="examples">
+        <button type="button" class="example">卖方是一家荷兰设备商的上海子公司，买方是 Yangtze Memory Technologies Co., Ltd.，货物是电子束晶圆检测设备，从台湾运往中国大陆，欧元结算。请判断是否违反 OFAC 制裁和 BIS 管制，货物是否受 EAR §744.11 约束。</button>
+        <button type="button" class="example">我们是信用证的通知行，受益人的买方在 BIS 实体清单上。如果卖方声明货物不受 EAR 管辖，银行还有哪些合规义务和责任？</button>
+        <button type="button" class="example">一家新加坡公司想采购搭载 NVIDIA H20 芯片的服务器，最终用户的母公司总部在中国。需要 BIS 许可证吗？</button>
+      </div>
+    </section>
+  </main>
+
+  <form id="form">
+    <textarea id="input" rows="3" placeholder="描述交易背景或提出问题，Enter 发送，Shift+Enter 换行" required></textarea>
+    <button id="send" type="submit">发送</button>
+  </form>
+  <footer>本工具提供合规分析参考，不构成正式法律意见。重大交易请由持牌律师或机构合规部门确认。请勿输入不应离开贵机构的保密信息。</footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
