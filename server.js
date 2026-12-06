@@ -42,7 +42,8 @@ function checkLimits(req) {
   if (usage.active >= cfg.maxConcurrent) fail('当前使用人数较多，请稍后再试。');
   if (cfg.dailyTotal && usage.total >= cfg.dailyTotal) fail('今日的提问总量已用完，请明天再来。');
   if (cfg.perIpHourly) {
-    const ip = (cfg.trustProxy && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress || 'unknown';
+    const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    const ip = (cfg.trustProxy && (req.headers['cf-connecting-ip'] || fwd)) || req.socket.remoteAddress || 'unknown';
     const recent = (usage.byIp.get(ip) || []).filter((t) => now - t < 3600e3);
     if (recent.length >= cfg.perIpHourly) fail(`提问过于频繁：每小时最多 ${cfg.perIpHourly} 个问题，请稍后再试。`);
     usage.byIp.set(ip, [...recent, now]);
